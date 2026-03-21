@@ -34,7 +34,7 @@ file_paths <- list.files(path = data_base, pattern = "*.csv", full.names = TRUE)
 data_list <- lapply(file_paths, read.csv)  # Read each CSV file into a list of data frames
 
 # Remove unwanted columns related to forward scatter (FSC) and side scatter (SSC)
-columns_to_remove <- c("FSC.A", "FSC.H", "SSC.A", "SSC.B.A", "SSC.B.H", "SSC.H", "Time", "Comp.DAPI.A....L_D","Comp.AF.A","Comp.BUV805.A....CD14", "Comp.PE.A....CD95","Comp.PE.A....CAR","Comp.LIVE.DEAD.Blue.A....livedead","Comp.BV421.A....CD20")
+columns_to_remove <- c("FSC.A", "FSC.H", "SSC.A", "SSC.B.A", "SSC.B.H", "SSC.H", "Time", "Comp.DAPI.A....L_D","Comp.AF.A","Comp.BUV805.A....CD14", "Comp.PE.A....CD95","Comp.PE.A....CAR","Comp.BV421.A....CD20")
 data_list <- lapply(data_list, function(df) df[, !colnames(df) %in% columns_to_remove])  # Remove specific columns from each data frame
 
 # Extract sample names from file paths using regex and assign names to the data list
